@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brewery Finder - API Pagination</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍺 Directorio de Cervecerías</h1>
+            <div class="controls-top">
+                <div class="selector-wrapper">
+                    <label for="limitSelector">Mostrar:</label>
+                    <select id="limitSelector">
+                        <option value="5">5 por página</option>
+                        <option value="10" selected>10 por página</option>
+                        <option value="15">15 por página</option>
+                        <option value="20">20 por página</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div id="loader" class="hidden">Buscando en los barriles...</div>
+            <div id="error-message" class="hidden"></div>
+            <div id="data-grid" class="grid-container"></div>
+        </main>
+
+        <footer>
+            <div class="pagination">
+                <button id="btnFirst" title="Primera página">« Primero</button>
+                <button id="btnPrevJump" title="Retroceder 3">-3</button>
+                <button id="btnPrev">Anterior</button>
+                
+                <span id="pageInfo">Página 1</span>
+                
+                <button id="btnNext">Siguiente</button>
+                <button id="btnNextJump" title="Avanzar 3">+3</button>
+                <button id="btnLast" title="Última página">Último »</button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="scripts/api.js"></script>
+    <script src="scripts/ui.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
